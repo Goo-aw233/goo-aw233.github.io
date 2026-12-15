@@ -49,8 +49,8 @@
     <category term="虚拟机" scheme="https://blog.gucats.com/categories/%E8%99%9A%E6%8B%9F%E6%9C%BA/"/>
     <category term="VMware" scheme="https://blog.gucats.com/categories/%E8%99%9A%E6%8B%9F%E6%9C%BA/VMware/"/>
     <category term="Workstation" scheme="https://blog.gucats.com/categories/%E8%99%9A%E6%8B%9F%E6%9C%BA/VMware/Workstation/"/>
-    <category term="VMware Workstation" scheme="https://blog.gucats.com/tags/VMware-Workstation/"/>
     <category term="Windows" scheme="https://blog.gucats.com/tags/Windows/"/>
+    <category term="VMware Workstation" scheme="https://blog.gucats.com/tags/VMware-Workstation/"/>
     <id>https://blog.gucats.com/posts/5142f5cf.html</id>
     <link href="https://blog.gucats.com/posts/5142f5cf.html"/>
     <published>2026-10-31T15:50:15.000Z</published>
@@ -183,8 +183,8 @@
     </author>
     <category term="Small Talk" scheme="https://blog.gucats.com/categories/Small-Talk/"/>
     <category term="Windows" scheme="https://blog.gucats.com/categories/Small-Talk/Windows/"/>
-    <category term="Windows" scheme="https://blog.gucats.com/tags/Windows/"/>
     <category term="Small Talk" scheme="https://blog.gucats.com/tags/Small-Talk/"/>
+    <category term="Windows" scheme="https://blog.gucats.com/tags/Windows/"/>
     <id>https://blog.gucats.com/posts/e8dc38ed.html</id>
     <link href="https://blog.gucats.com/posts/e8dc38ed.html"/>
     <published>2026-08-10T03:45:14.000Z</published>
@@ -204,7 +204,7 @@
     <published>2026-08-09T16:41:03.000Z</published>
     <summary>本文介绍如何为特定应用程序指定使用非默认的 Microsoft Edge WebView2 运行时，包括通过复制 EdgeWebView 文件夹、配置注册表或设置临时环境变量的方法。</summary>
     <title>使用指定的 WebView2 启动应用程序</title>
-    <updated>2026-10-13T16:18:04.507Z</updated>
+    <updated>2026-12-15T08:16:07.888Z</updated>
   </entry>
   <entry>
     <author>
@@ -304,8 +304,8 @@
     <category term="Windows" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/"/>
     <category term="DISM" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/DISM/"/>
     <category term="PowerShell" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/PowerShell/"/>
-    <category term="DISM" scheme="https://blog.gucats.com/tags/DISM/"/>
     <category term="Windows" scheme="https://blog.gucats.com/tags/Windows/"/>
+    <category term="DISM" scheme="https://blog.gucats.com/tags/DISM/"/>
     <category term="PowerShell" scheme="https://blog.gucats.com/tags/PowerShell/"/>
     <id>https://blog.gucats.com/posts/269758b0.html</id>
     <link href="https://blog.gucats.com/posts/269758b0.html"/>
