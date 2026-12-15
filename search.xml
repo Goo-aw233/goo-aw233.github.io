@@ -356,7 +356,7 @@
       <link href="/posts/d31e95c.html"/>
       <url>/posts/d31e95c.html</url>
       
-        <content type="html"><![CDATA[<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><h2 id="复制-WebView2-文件夹"><a href="#复制-WebView2-文件夹" class="headerlink" title="复制 WebView2 文件夹"></a>复制 WebView2 文件夹</h2><p>打开到 Microsoft Edge WebView2 运行时的安装目录：<br><code>C:\Program Files (x86)\Microsoft\EdgeWebView\Application</code><br>将 <code>Application</code> 文件夹下名字为版本号的文件夹（如 <code>150.0.0.0</code>），复制到你想要的目录（例如复制到 <code>C:\Temp</code>，并将 <code>150.0.0.0</code> 命名为 <code>WebView2Folder</code>）</p><h2 id="配置环境变量"><a href="#配置环境变量" class="headerlink" title="配置环境变量"></a>配置环境变量</h2><div class="note success"><p>推荐阅读：<a href="/posts/fc28aee6.html" title="显示文件扩展名">显示文件扩展名</a></p></div><p>新建一个文本文件，将文件名后缀改为 <code>.reg</code>，编辑它，输入以下模板内容：</p><div class="note success"><p>将 <code>Name.exe</code> 替换为 <code>*</code> 后，即可批量应用于所有使用 Microsoft Edge WebView2 的应用，让它们都使用指定的 <code>msedgewebview.exe</code></p></div><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Windows Registry Editor Version 5.00</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Name.exe&quot;=&quot;path\\to\\folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Name.exe&quot;=&quot;path\\to\\folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Name.exe&quot;=&quot;path\\to\\folder&quot;</span><br></pre></td></tr></table></figure><p>例如，我的应用程序安装路径为 <code>C:\Apps\Test1</code>，目标可执行文件为 <code>Test1.exe</code>，复制出来的文件夹名称为 <code>WebView2Folder</code>，那么我的 <code>.reg</code> 文件内容如下：</p><div class="note warning"><p>注册表的路径表达要求双斜杠，例如 <code>C:\Apps\Test1</code> 应写为 <code>C:\\Apps\\Test1</code></p></div><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Windows Registry Editor Version 5.00</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br></pre></td></tr></table></figure><p>如果只是想临时设置，让某个程序在本次启动的时候用指定的 Microsoft Edge WebView2 运行时，可以通过设置临时环境变量的方式<br>按下 <kbd>WIN</kbd> + <kbd>R</kbd> 以打开“运行”，输入 <code>cmd.exe</code> 后，按下 <kbd>Enter</kbd> 以回车来打开“打开命令提示符”，输入如下命令：</p><figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">set</span> &quot;WEBVIEW2_BROWSER_EXECUTABLE_FOLDER=C:\Temp\WebView2Folder&quot;</span><br><span class="line">&quot;C:\Apps\Test1\Test1.exe&quot;</span><br></pre></td></tr></table></figure><h2 id="后记"><a href="#后记" class="headerlink" title="后记"></a>后记</h2><p>并非所有 WebView2 应用程序都会遵循以上策略，以下情形时应用程序将忽略以上设定：</p><ol><li><p>固定版本分发（Fixed Version）的应用程序，自带运行时并自己指定文件夹</p></li><li><p>源码里显式指定了 <code>BrowserExecutableFolder</code> 或环境变量</p></li><li><p>太老的 WebView2 Loader &#x2F; 非标准封装</p></li><li><p>路径必须是完整运行时文件夹，不能只写版本号或 <code>150.*</code> 等形式；里面要有 <code>msedgewebview2.exe</code>、<code>msedge.dll</code> 等文件</p></li></ol><h3 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h3><ol><li><a href="https://www.cnblogs.com/hezihang/p/22354730">给 App 指定 msedgewebview2.exe，不使用默认 WebView2 - 子航 - 博客园</a></li></ol>]]></content>
+        <content type="html"><![CDATA[<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><h2 id="复制-WebView2-文件夹"><a href="#复制-WebView2-文件夹" class="headerlink" title="复制 WebView2 文件夹"></a>复制 WebView2 文件夹</h2><p>打开到 Microsoft Edge WebView2 运行时的安装目录：<br><code>C:\Program Files (x86)\Microsoft\EdgeWebView\Application</code><br>将 <code>Application</code> 文件夹下名字为版本号的文件夹（如 <code>150.0.0.0</code>），复制到你想要的目录（例如复制到 <code>C:\Temp</code>，并将 <code>150.0.0.0</code> 命名为 <code>WebView2Folder</code>）<br><strong>要确保文件夹下里面要有 <code>msedgewebview2.exe</code>、<code>msedge.dll</code> 等文件</strong></p><h2 id="配置环境变量"><a href="#配置环境变量" class="headerlink" title="配置环境变量"></a>配置环境变量</h2><div class="note success"><p>推荐阅读：<a href="/posts/fc28aee6.html" title="显示文件扩展名">显示文件扩展名</a></p></div><p>新建一个文本文件，将文件名后缀改为 <code>.reg</code>，编辑它，输入以下模板内容：</p><div class="note success"><p>将 <code>Name.exe</code> 替换为 <code>*</code> 后，即可批量应用于所有使用 Microsoft Edge WebView2 的应用<br>自 Windows 11 24H2 起，Windows 自带了一个系统级的 Microsoft Edge WebView2 Runtime，但几乎从未被使用，可以尝试将路径指定到 <code>C:\\Windows\\System32\\Microsoft-Edge-WebView</code> 强制指定到 System32 下的运行时</p></div><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Windows Registry Editor Version 5.00</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Name.exe&quot;=&quot;path\\to\\folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Name.exe&quot;=&quot;path\\to\\folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Name.exe&quot;=&quot;path\\to\\folder&quot;</span><br></pre></td></tr></table></figure><p>例如，我的应用程序安装路径为 <code>C:\Apps\Test1</code>，目标可执行文件为 <code>Test1.exe</code>，复制出来的文件夹名称为 <code>WebView2Folder</code>，那么我的 <code>.reg</code> 文件内容如下：</p><div class="note warning"><p>注册表的路径表达要求双斜杠，例如 <code>C:\Apps\Test1</code> 应写为 <code>C:\\Apps\\Test1</code></p></div><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Windows Registry Editor Version 5.00</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br></pre></td></tr></table></figure><p>如果只是想临时设置，让某个程序在本次启动的时候用指定的 Microsoft Edge WebView2 运行时，可以通过设置临时环境变量的方式<br>按下 <kbd>WIN</kbd> + <kbd>R</kbd> 以打开“运行”，输入 <code>cmd.exe</code> 后，按下 <kbd>Enter</kbd> 以回车来打开“打开命令提示符”，输入如下命令：</p><figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">set</span> &quot;WEBVIEW2_BROWSER_EXECUTABLE_FOLDER=C:\Temp\WebView2Folder&quot;</span><br><span class="line">&quot;C:\Apps\Test1\Test1.exe&quot;</span><br></pre></td></tr></table></figure><h2 id="后记"><a href="#后记" class="headerlink" title="后记"></a>后记</h2><p>并非所有 WebView2 应用程序都会遵循以上策略，以下情形时应用程序将忽略以上设定：</p><ol><li><p>固定版本分发（Fixed Version）的应用程序，自带运行时并自己指定文件夹</p></li><li><p>源码里显式指定了 <code>BrowserExecutableFolder</code> 或环境变量</p></li><li><p>太老的 WebView2 Loader &#x2F; 非标准封装</p></li><li><p>路径必须是完整运行时文件夹，不能只写版本号或 <code>150.*</code> 等形式；里面要有 <code>msedgewebview2.exe</code>、<code>msedge.dll</code> 等文件</p></li></ol><h3 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h3><ol><li><a href="https://www.cnblogs.com/hezihang/p/22354730">给 App 指定 msedgewebview2.exe，不使用默认 WebView2 - 子航 - 博客园</a></li></ol>]]></content>
       
       
       <categories>
@@ -711,9 +711,9 @@
           
           <category> 教程 </category>
           
-          <category> Windows </category>
-          
           <category> macOS </category>
+          
+          <category> Windows </category>
           
           <category> Linux </category>
           
@@ -1146,9 +1146,9 @@
       
         <tags>
             
-            <tag> macOS </tag>
-            
             <tag> VMware Workstation </tag>
+            
+            <tag> macOS </tag>
             
         </tags>
       
@@ -2007,9 +2007,9 @@
           
           <category> 教程 </category>
           
-          <category> Windows </category>
-          
           <category> MS-DOS </category>
+          
+          <category> Windows </category>
           
       </categories>
       
@@ -2366,9 +2366,9 @@
       
         <tags>
             
-            <tag> macOS </tag>
-            
             <tag> VMware Workstation </tag>
+            
+            <tag> macOS </tag>
             
         </tags>
       
@@ -2401,9 +2401,9 @@
       
         <tags>
             
-            <tag> macOS </tag>
-            
             <tag> VMware Workstation </tag>
+            
+            <tag> macOS </tag>
             
         </tags>
       
