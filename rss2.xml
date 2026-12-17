@@ -149,7 +149,7 @@
     <item>
       <title>使用指定的 WebView2 启动应用程序</title>
       <link>https://blog.gucats.com/posts/d31e95c.html</link>
-      <description>本文介绍如何为特定应用程序指定使用非默认的 Microsoft Edge WebView2 运行时，包括通过复制 EdgeWebView 文件夹、配置注册表或设置临时环境变量的方法。</description>
+      <description>本文介绍为特定应用程序指定非默认 Microsoft Edge WebView2 Runtime 的方法，包括复制现有运行时、使用固定版本、系统级 WebView2、注册表策略和临时环境变量，并说明配置路径格式与常见失效情形。</description>
       <author>GuCATs</author>
       <category domain="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/">教程</category>
       <category domain="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/">Windows</category>
@@ -229,8 +229,8 @@
       <author>GuCATs</author>
       <category domain="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/">教程</category>
       <category domain="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/">Windows</category>
-      <category domain="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/DISM/">DISM</category>
       <category domain="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/PowerShell/">PowerShell</category>
+      <category domain="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/DISM/">DISM</category>
       <category domain="https://blog.gucats.com/tags/Windows/">Windows</category>
       <category domain="https://blog.gucats.com/tags/DISM/">DISM</category>
       <category domain="https://blog.gucats.com/tags/PowerShell/">PowerShell</category>
