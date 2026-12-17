@@ -82,9 +82,9 @@
       
         <tags>
             
-            <tag> VMware Workstation </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> VMware Workstation </tag>
             
         </tags>
       
@@ -310,9 +310,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
             <tag> Linux </tag>
             
@@ -341,9 +341,9 @@
       
         <tags>
             
-            <tag> Windows </tag>
-            
             <tag> Small Talk </tag>
+            
+            <tag> Windows </tag>
             
         </tags>
       
@@ -356,7 +356,7 @@
       <link href="/posts/d31e95c.html"/>
       <url>/posts/d31e95c.html</url>
       
-        <content type="html"><![CDATA[<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>部分应用程序依赖 Microsoft Edge WebView2 Runtime，但默认会使用系统安装的运行时，可能因版本差异导致兼容性问题、行为不一致或调试不便<br>可以通过以下方法指定应用程序指定非默认的 Microsoft Edge WebView2 Runtime，包括复制现有 EdgeWebView 版本文件夹、下载并使用固定版本、启用 Windows 11 24H2+ 系统级 WebView2，以及通过注册表策略或临时环境变量让目标程序加载指定目录</p><p><img src="https://gcore.jsdelivr.net/gh/Goo-aw233/BlogAssets2@main/Imgs/Launch-App-Using-Specified-WebView2/Microsoft-Rewards-Uses-System-WebView2.png" alt="Microsoft Rewards 使用系统 WebView2" loading="lazy"></p><h2 id="获取指定的-WebView2"><a href="#获取指定的-WebView2" class="headerlink" title="获取指定的 WebView2"></a>获取指定的 WebView2</h2><p>以下方法可以任选一<br><strong>要确保文件夹下里面要有 <code>msedgewebview2.exe</code>、<code>msedge.dll</code> 等文件</strong></p><h3 id="复制现有的-WebView2"><a href="#复制现有的-WebView2" class="headerlink" title="复制现有的 WebView2"></a>复制现有的 WebView2</h3><p>打开到 Microsoft Edge WebView2 Runtime 的安装目录：<br><code>C:\Program Files (x86)\Microsoft\EdgeWebView\Application</code><br>将 <code>Application</code> 文件夹下名字为版本号的文件夹（如 <code>150.0.0.0</code>）<br>复制到你想要的目录（例如复制到 <code>C:\Temp</code>，并将 <code>150.0.0.0</code> 命名为 <code>WebView2Folder</code> 或其他名称，不推荐使用非 ASCII 字符的文件夹）</p><h3 id="使用固定版本"><a href="#使用固定版本" class="headerlink" title="使用固定版本"></a>使用固定版本</h3><div class="note success"><p>推荐阅读：<a href="/posts/e3b15ad1.html" title="检查 CPU 与 Windows 的架构">检查 CPU 与 Windows 的架构</a></p></div><p>从 <a href="https://developer.microsoft.com/microsoft-edge/webview2/?wt.mc_id=studentamb_474966">Microsoft Edge WebView2 | Microsoft Developer</a> 中，选择固定版本（Fixed Version）下载</p><div class="note success"><p>推荐阅读：<a href="/posts/837d5d4c.html" title="获取文件路径">获取文件路径</a></p></div><p>使用命令解压 <code>.CAB</code> 文件：</p><figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">expand.exe &quot;&lt;<span class="built_in">path</span>\to\cab&gt;&quot; -F:* &quot;&lt;<span class="built_in">path</span>\to\folder&gt;&quot;</span><br></pre></td></tr></table></figure><p><code>&lt;path\to\cab&gt;</code> 为 <code>.CAB</code> 文件的路径，<code>&lt;path\to\folder&gt;</code> 为解压的文件夹路径（需要确保路径下文件夹存在，不推荐使用非 ASCII 字符的文件夹）</p><h3 id="使用系统-WebView2"><a href="#使用系统-WebView2" class="headerlink" title="使用系统 WebView2"></a>使用系统 WebView2</h3><p>自 Windows 11 24H2 起，Windows 自带了一个系统级的 Microsoft Edge WebView2 Runtime，其路径为：<br><code>C:\Windows\System32\Microsoft-Edge-WebView</code></p><p>如果你的系统没有安装 FOD 的 Microsoft Edge WebView2 Runtime，可以尝试以下方法安装：</p><div class="note success"><p>推荐阅读：<a href="/posts/e3b15ad1.html" title="检查 CPU 与 Windows 的架构">检查 CPU 与 Windows 的架构</a></p></div><div class="note warning"><p>所有的操作都需要管理员身份，执行前请二选一执行以下操作：</p><ul><li>按下 <kbd>WIN</kbd> + <kbd>X</kbd> 以打开“高级菜单”，选择“终端管理员”，“Windows PowerShell (管理员)”或“命令提示符(管理员)”</li><li>按下 <kbd>WIN</kbd> + <kbd>Q</kbd> 或 <kbd>WIN</kbd> + <kbd>S</kbd> 以打开“Windows 搜索”，输入 <code>wt.exe</code>（终端）、<code>cmd.exe</code>（命令提示符）或 <code>powershell.exe</code>（Windows PowerShell），选择最佳匹配结果并点击“以管理员身份运行”</li></ul><p>如果运行的控制台不为命令提示符，请输入 <code>cmd.exe</code> 以启动它</p></div><ol><li>打开 <a href="https://uupdump.net/">UUP dump</a>，在搜索框输入你的系统版本，点击它（区分是 <code>x64</code> 还是 <code>ARM64</code>）</li><li>在“浏览文件”部分，搜索 <code>Microsoft-Edge-WebView-FOD-Package</code>，选择最大的那个文件下载</li><li>使用 DISM 命令安装该 FOD 包： <figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Dism.exe /Online /Add-Package /PackagePath:&quot;&lt;<span class="built_in">path</span>\to\cab&gt;&quot;</span><br></pre></td></tr></table></figure></li><li>重启 Windows</li></ol><h2 id="配置环境变量"><a href="#配置环境变量" class="headerlink" title="配置环境变量"></a>配置环境变量</h2><div class="note success"><p>推荐阅读：<a href="/posts/fc28aee6.html" title="显示文件扩展名">显示文件扩展名</a></p></div><p>新建一个文本文件，将文件名后缀改为 <code>.reg</code>，编辑它，输入以下模板内容：</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Windows Registry Editor Version 5.00</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;App.exe&quot;=&quot;path\\to\\folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;App.exe&quot;=&quot;path\\to\\folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;App.exe&quot;=&quot;path\\to\\folder&quot;</span><br></pre></td></tr></table></figure><div class="note primary"><p><code>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder</code> 为全局级配置，64 位应用专用<br><code>HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder</code> 为全局级配置，32 位应用专用<br><code>HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder</code> 为用户级配置，不限操作系统与 CPU 指令集位数</p><p>生效顺序由上到下，可以按需删除</p></div><p>例如，我的目标可执行文件为 <code>Test1.exe</code>，复制出来的文件夹路径为 <code>C:\Temp\WebView2Folder</code>，那么我的 <code>.reg</code> 文件内容如下：</p><div class="note warning"><ol><li>注册表的路径表达要求双斜杠，例如 <code>C:\Temp\WebView2Folder</code> 应写为 <code>C:\\Temp\\WebView2Folder</code></li><li>将 <code>App.exe</code> 替换为 <code>*</code>，即可匹配所有使用 WebView2 的应用</li></ol></div><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Windows Registry Editor Version 5.00</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br></pre></td></tr></table></figure><p>如果只是想临时设置，让某个程序在本次启动的时候用指定的 Microsoft Edge WebView2 Runtime，可以通过设置临时环境变量的方式<br>按下 <kbd>WIN</kbd> + <kbd>R</kbd> 以打开“运行”，输入 <code>cmd.exe</code> 后，按下 <kbd>Enter</kbd> 以回车来打开“打开命令提示符”，输入如下命令：</p><figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">set</span> &quot;WEBVIEW2_BROWSER_EXECUTABLE_FOLDER=C:\Temp\WebView2Folder&quot;</span><br><span class="line">&quot;C:\Apps\Test1\Test1.exe&quot;</span><br></pre></td></tr></table></figure><h2 id="后记"><a href="#后记" class="headerlink" title="后记"></a>后记</h2><p>并非所有 WebView2 应用程序都会遵循以上策略，以下情形时应用程序将忽略以上设定：</p><ol><li><p>使用固定版本分发（Fixed Version）的应用程序，自带运行时并自己指定文件夹</p></li><li><p>源码里显式指定了 <code>BrowserExecutableFolder</code> 或环境变量</p></li><li><p>太老的 WebView2 &#x2F; 非标准封装</p></li><li><p>路径必须是完整运行时文件夹，不能只写版本号或 <code>150.*</code> 等形式；里面要有 <code>msedgewebview2.exe</code>、<code>msedge.dll</code> 等文件</p></li></ol><h3 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h3><ol><li><a href="https://www.cnblogs.com/hezihang/p/22354730">给 App 指定 msedgewebview2.exe，不使用默认 WebView2 - 子航 - 博客园</a></li></ol>]]></content>
+        <content type="html"><![CDATA[<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>部分应用程序依赖 Microsoft Edge WebView2 Runtime，但默认会使用系统安装的运行时，可能因版本差异导致兼容性问题、行为不一致或调试不便<br>可以通过以下方法指定应用程序指定非默认的 Microsoft Edge WebView2 Runtime，包括复制现有 EdgeWebView 版本文件夹、下载并使用固定版本、启用 Windows 11 24H2+ 系统级 WebView2，以及通过注册表策略或临时环境变量让目标程序加载指定目录</p><p><img src="https://gcore.jsdelivr.net/gh/Goo-aw233/BlogAssets2@main/Imgs/Launch-App-Using-Specified-WebView2/Microsoft-Rewards-Uses-System-WebView2.png" alt="Microsoft Rewards 使用系统 WebView2" loading="lazy"></p><h2 id="获取指定的-WebView2"><a href="#获取指定的-WebView2" class="headerlink" title="获取指定的 WebView2"></a>获取指定的 WebView2</h2><p>以下方法可以任选一<br><strong>要确保文件夹下里面要有 <code>msedgewebview2.exe</code>、<code>msedge.dll</code> 等文件</strong></p><h3 id="复制现有的-WebView2"><a href="#复制现有的-WebView2" class="headerlink" title="复制现有的 WebView2"></a>复制现有的 WebView2</h3><p>打开到 Microsoft Edge WebView2 Runtime 的安装目录：<br><code>C:\Program Files (x86)\Microsoft\EdgeWebView\Application</code><br>将 <code>Application</code> 文件夹下名字为版本号的文件夹（如 <code>150.0.0.0</code>）<br>复制到你想要的目录（例如复制到 <code>C:\Temp</code>，并将 <code>150.0.0.0</code> 命名为 <code>WebView2Folder</code> 或其他名称，不推荐使用非 ASCII 字符的文件夹）</p><h3 id="使用固定版本"><a href="#使用固定版本" class="headerlink" title="使用固定版本"></a>使用固定版本</h3><div class="note success"><p>推荐阅读：<a href="/posts/e3b15ad1.html" title="检查 CPU 与 Windows 的架构">检查 CPU 与 Windows 的架构</a></p></div><p>从 <a href="https://developer.microsoft.com/microsoft-edge/webview2/?wt.mc_id=studentamb_474966">Microsoft Edge WebView2 | Microsoft Developer</a> 中，选择固定版本（Fixed Version）下载</p><div class="note success"><p>推荐阅读：<a href="/posts/837d5d4c.html" title="获取文件路径">获取文件路径</a></p></div><p>使用命令解压 <code>.CAB</code> 文件：</p><figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">expand.exe &quot;&lt;<span class="built_in">path</span>\to\cab&gt;&quot; -F:* &quot;&lt;<span class="built_in">path</span>\to\folder&gt;&quot;</span><br></pre></td></tr></table></figure><p><code>&lt;path\to\cab&gt;</code> 为 <code>.CAB</code> 文件的路径，<code>&lt;path\to\folder&gt;</code> 为解压的文件夹路径（需要确保路径下文件夹存在，不推荐使用非 ASCII 字符的文件夹）</p><h3 id="使用系统-WebView2"><a href="#使用系统-WebView2" class="headerlink" title="使用系统 WebView2"></a>使用系统 WebView2</h3><p>自 Windows 11 24H2 起，Windows 自带了一个系统级的 Microsoft Edge WebView2 Runtime，其路径为：<br><code>C:\Windows\System32\Microsoft-Edge-WebView</code></p><p>如果你的系统没有安装 FOD 的 Microsoft Edge WebView2 Runtime，可以尝试以下方法安装：</p><div class="note success"><p>推荐阅读：<a href="/posts/e3b15ad1.html" title="检查 CPU 与 Windows 的架构">检查 CPU 与 Windows 的架构</a></p></div><div class="note warning"><p>所有的操作都需要管理员身份，执行前请二选一执行以下操作：</p><ul><li>按下 <kbd>WIN</kbd> + <kbd>X</kbd> 以打开“高级菜单”，选择“终端管理员”，“Windows PowerShell (管理员)”或“命令提示符(管理员)”</li><li>按下 <kbd>WIN</kbd> + <kbd>Q</kbd> 或 <kbd>WIN</kbd> + <kbd>S</kbd> 以打开“Windows 搜索”，输入 <code>wt.exe</code>（终端）、<code>cmd.exe</code>（命令提示符）或 <code>powershell.exe</code>（Windows PowerShell），选择最佳匹配结果并点击“以管理员身份运行”</li></ul><p>如果运行的控制台不为命令提示符，请输入 <code>cmd.exe</code> 以启动它</p></div><ol><li>打开 <a href="https://uupdump.net/">UUP dump</a>，在搜索框输入你的系统版本，点击它（区分是 <code>x64</code> 还是 <code>ARM64</code>）</li><li>在“浏览文件”部分，搜索 <code>Microsoft-Edge-WebView-FOD-Package</code>，选择最大的那个文件下载</li><li>使用 DISM 命令安装该 FOD 包： <figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Dism.exe /Online /Add-Package /PackagePath:&quot;&lt;<span class="built_in">path</span>\to\cab&gt;&quot;</span><br></pre></td></tr></table></figure></li><li>重启 Windows</li></ol><h2 id="配置环境变量"><a href="#配置环境变量" class="headerlink" title="配置环境变量"></a>配置环境变量</h2><div class="note success"><p>推荐阅读：<a href="/posts/fc28aee6.html" title="显示文件扩展名">显示文件扩展名</a></p></div><p>新建一个文本文件，将文件名后缀改为 <code>.reg</code>，编辑它，输入以下模板内容：</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Windows Registry Editor Version 5.00</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;App.exe&quot;=&quot;path\\to\\folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;App.exe&quot;=&quot;path\\to\\folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;App.exe&quot;=&quot;path\\to\\folder&quot;</span><br></pre></td></tr></table></figure><div class="note primary"><p><code>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder</code> 为全局级配置，64 位应用专用<br><code>HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder</code> 为全局级配置，32 位应用专用<br><code>HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder</code> 为用户级配置，不限操作系统与 CPU 指令集位数</p><p>生效顺序由上到下，可以按需删除</p></div><p>例如，我的目标可执行文件为 <code>Test1.exe</code>，复制出来的文件夹路径为 <code>C:\Temp\WebView2Folder</code>，那么我的 <code>.reg</code> 文件内容如下：</p><div class="note warning"><ol><li>注册表的路径表达要求双斜杠，例如 <code>C:\Temp\WebView2Folder</code> 应写为 <code>C:\\Temp\\WebView2Folder</code></li><li>将 <code>App.exe</code> 替换为 <code>*</code>，即可匹配所有使用 WebView2 的应用</li></ol></div><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Windows Registry Editor Version 5.00</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br><span class="line"></span><br><span class="line">[HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder]</span><br><span class="line">&quot;Test1.exe&quot;=&quot;C:\\Temp\\WebView2Folder&quot;</span><br></pre></td></tr></table></figure><p>如果只是想临时设置，让某个程序在本次启动的时候用指定的 Microsoft Edge WebView2 Runtime，可以通过设置临时环境变量的方式<br>按下 <kbd>WIN</kbd> + <kbd>R</kbd> 以打开“运行”，输入 <code>cmd.exe</code> 后，按下 <kbd>Enter</kbd> 以回车来打开“打开命令提示符”，输入如下命令：</p><figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">set</span> &quot;WEBVIEW2_BROWSER_EXECUTABLE_FOLDER=C:\Temp\WebView2Folder&quot;</span><br><span class="line">&quot;C:\Apps\Test1\Test1.exe&quot;</span><br></pre></td></tr></table></figure><h2 id="后记"><a href="#后记" class="headerlink" title="后记"></a>后记</h2><p>并非所有 WebView2 应用程序都会遵循以上策略，以下情形时应用程序将忽略以上设定：</p><ol><li><p>使用固定版本分发（Fixed Version）的应用程序，自带运行时并自己指定文件夹</p></li><li><p>源码里显式指定了 <code>BrowserExecutableFolder</code> 或环境变量</p></li><li><p>太老的 WebView2 &#x2F; 非标准封装</p></li><li><p>路径必须是完整运行时文件夹，不能只写版本号或 <code>150.*</code> 等形式；里面要有 <code>msedgewebview2.exe</code>、<code>msedge.dll</code> 等文件</p></li></ol><h3 id="另请参阅"><a href="#另请参阅" class="headerlink" title="另请参阅"></a>另请参阅</h3><ol><li><a href="https://bbs.pcbeta.com/viewthread-2087427-1-1.html">使用指定的 WebView2 启动应用程序 - 远景论坛</a></li></ol><h3 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h3><ol><li><a href="https://www.cnblogs.com/hezihang/p/22354730">给 App 指定 msedgewebview2.exe，不使用默认 WebView2 - 子航 - 博客园</a></li></ol>]]></content>
       
       
       <categories>
@@ -867,9 +867,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
             <tag> Linux </tag>
             
@@ -904,9 +904,9 @@
       
         <tags>
             
-            <tag> VMware Workstation </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> VMware Workstation </tag>
             
         </tags>
       
@@ -1175,11 +1175,11 @@
       
         <tags>
             
+            <tag> Windows </tag>
+            
             <tag> 软件 </tag>
             
             <tag> iOS </tag>
-            
-            <tag> Windows </tag>
             
         </tags>
       
@@ -1351,9 +1351,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
         </tags>
       
@@ -1527,9 +1527,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
         </tags>
       
@@ -1583,9 +1583,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
         </tags>
       
@@ -1699,9 +1699,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
         </tags>
       
@@ -1784,9 +1784,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
         </tags>
       
@@ -1877,9 +1877,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
         </tags>
       
@@ -2007,20 +2007,20 @@
           
           <category> 教程 </category>
           
-          <category> MS-DOS </category>
-          
           <category> Windows </category>
+          
+          <category> MS-DOS </category>
           
       </categories>
       
       
         <tags>
             
+            <tag> Windows </tag>
+            
             <tag> MS-DOS </tag>
             
             <tag> VMware Workstation </tag>
-            
-            <tag> Windows </tag>
             
         </tags>
       
@@ -2159,9 +2159,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
         </tags>
       
@@ -2188,9 +2188,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
         </tags>
       
@@ -2271,9 +2271,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
         </tags>
       
@@ -2300,9 +2300,9 @@
       
         <tags>
             
-            <tag> 软件 </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> 软件 </tag>
             
         </tags>
       
@@ -2329,11 +2329,11 @@
       
         <tags>
             
+            <tag> Windows </tag>
+            
             <tag> 软件 </tag>
             
             <tag> iOS </tag>
-            
-            <tag> Windows </tag>
             
         </tags>
       
@@ -2432,9 +2432,9 @@
       
         <tags>
             
-            <tag> iOS </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> iOS </tag>
             
             <tag> 越狱 </tag>
             
@@ -2465,11 +2465,11 @@
       
         <tags>
             
+            <tag> Windows </tag>
+            
             <tag> 软件 </tag>
             
             <tag> iOS </tag>
-            
-            <tag> Windows </tag>
             
             <tag> 越狱 </tag>
             
@@ -2562,9 +2562,9 @@
       
         <tags>
             
-            <tag> VMware Workstation </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> VMware Workstation </tag>
             
         </tags>
       
@@ -2593,9 +2593,9 @@
       
         <tags>
             
-            <tag> VMware Workstation </tag>
-            
             <tag> Windows </tag>
+            
+            <tag> VMware Workstation </tag>
             
         </tags>
       
