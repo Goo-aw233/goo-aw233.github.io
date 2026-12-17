@@ -49,8 +49,8 @@
     <category term="虚拟机" scheme="https://blog.gucats.com/categories/%E8%99%9A%E6%8B%9F%E6%9C%BA/"/>
     <category term="VMware" scheme="https://blog.gucats.com/categories/%E8%99%9A%E6%8B%9F%E6%9C%BA/VMware/"/>
     <category term="Workstation" scheme="https://blog.gucats.com/categories/%E8%99%9A%E6%8B%9F%E6%9C%BA/VMware/Workstation/"/>
-    <category term="Windows" scheme="https://blog.gucats.com/tags/Windows/"/>
     <category term="VMware Workstation" scheme="https://blog.gucats.com/tags/VMware-Workstation/"/>
+    <category term="Windows" scheme="https://blog.gucats.com/tags/Windows/"/>
     <id>https://blog.gucats.com/posts/5142f5cf.html</id>
     <link href="https://blog.gucats.com/posts/5142f5cf.html"/>
     <published>2026-10-31T15:50:15.000Z</published>
@@ -167,8 +167,8 @@
     <category term="教程" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/"/>
     <category term="Windows" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/"/>
     <category term="Linux" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Linux/"/>
-    <category term="Windows" scheme="https://blog.gucats.com/tags/Windows/"/>
     <category term="软件" scheme="https://blog.gucats.com/tags/%E8%BD%AF%E4%BB%B6/"/>
+    <category term="Windows" scheme="https://blog.gucats.com/tags/Windows/"/>
     <category term="Linux" scheme="https://blog.gucats.com/tags/Linux/"/>
     <id>https://blog.gucats.com/posts/39a7495c.html</id>
     <link href="https://blog.gucats.com/posts/39a7495c.html"/>
@@ -183,8 +183,8 @@
     </author>
     <category term="Small Talk" scheme="https://blog.gucats.com/categories/Small-Talk/"/>
     <category term="Windows" scheme="https://blog.gucats.com/categories/Small-Talk/Windows/"/>
-    <category term="Small Talk" scheme="https://blog.gucats.com/tags/Small-Talk/"/>
     <category term="Windows" scheme="https://blog.gucats.com/tags/Windows/"/>
+    <category term="Small Talk" scheme="https://blog.gucats.com/tags/Small-Talk/"/>
     <id>https://blog.gucats.com/posts/e8dc38ed.html</id>
     <link href="https://blog.gucats.com/posts/e8dc38ed.html"/>
     <published>2026-08-10T03:45:14.000Z</published>
@@ -204,7 +204,7 @@
     <published>2026-08-09T16:41:03.000Z</published>
     <summary>本文介绍为特定应用程序指定非默认 Microsoft Edge WebView2 Runtime 的方法，包括复制现有运行时、使用固定版本、系统级 WebView2、注册表策略和临时环境变量，并说明配置路径格式与常见失效情形。</summary>
     <title>使用指定的 WebView2 启动应用程序</title>
-    <updated>2026-12-17T08:20:03.391Z</updated>
+    <updated>2026-12-17T08:23:39.831Z</updated>
   </entry>
   <entry>
     <author>
@@ -302,8 +302,8 @@
     </author>
     <category term="教程" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/"/>
     <category term="Windows" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/"/>
-    <category term="PowerShell" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/PowerShell/"/>
     <category term="DISM" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/DISM/"/>
+    <category term="PowerShell" scheme="https://blog.gucats.com/categories/%E6%95%99%E7%A8%8B/Windows/PowerShell/"/>
     <category term="Windows" scheme="https://blog.gucats.com/tags/Windows/"/>
     <category term="DISM" scheme="https://blog.gucats.com/tags/DISM/"/>
     <category term="PowerShell" scheme="https://blog.gucats.com/tags/PowerShell/"/>
